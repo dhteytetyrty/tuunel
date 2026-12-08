@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const cfgPath = process.env.CONFIG || path.join(__dirname, 'agent.json');
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
-const MAGIC = Buffer.from('RTUN1');
+const MAGIC = Buffer.from('RTUN');
 const T = {HELLO:1, HELLO_OK:2, OPEN:3, OPEN_OK:4, DATA:5, CLOSE:6, PING:7, PONG:8};
 const streams = new Map();
 function frame(type,id,p=Buffer.alloc(0)){const h=Buffer.alloc(13);h.writeUInt8(type,0);h.writeUInt32BE(id>>>0,1);h.writeUInt32BE(p.length,5);MAGIC.copy(h,9);return Buffer.concat([h,p]);}
