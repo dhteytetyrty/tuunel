@@ -7,7 +7,7 @@ const TOKEN = process.env.TUNNEL_TOKEN || '';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const MAX_CONNECTIONS = Number(process.env.MAX_CONNECTIONS || 100);
 if (!TOKEN || !ADMIN_PASSWORD) { console.error('TUNNEL_TOKEN and ADMIN_PASSWORD are required'); process.exit(1); }
-const MAGIC = Buffer.from('RTUN1');
+const MAGIC = Buffer.from('RTUN');
 const T = { HELLO:1, HELLO_OK:2, OPEN:3, OPEN_OK:4, DATA:5, CLOSE:6, PING:7, PONG:8 };
 let controller = null, nextId = 1;
 const streams = new Map();
